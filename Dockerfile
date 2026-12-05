@@ -1,4 +1,4 @@
-FROM --platform=$BUILDPLATFORM alpine:latest@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS builder
+FROM --platform=$BUILDPLATFORM alpine:latest@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS builder
 
 RUN apk add --no-cache curl jq
 
@@ -20,7 +20,7 @@ RUN echo "Building on $BUILDPLATFORM for $TARGETPLATFORM" && \
     curl -sL -o /tailwindcss "$URL" && \
     chmod +x /tailwindcss
 
-FROM alpine:latest@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+FROM alpine:latest@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
 COPY --from=builder /tailwindcss /usr/local/bin/tailwindcss
 WORKDIR /workdir
 RUN apk add --no-cache gcompat 
